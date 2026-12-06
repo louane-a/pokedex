@@ -1,0 +1,1248 @@
+/* =========================================================
+   Pokédex — feuille de style unique
+   Palette : rouge Pokéball profond + or (accent rare) + marine (encre),
+   neutres chauds en clair, marine profond en sombre.
+   Tout est défini en variables CSS ci-dessous.
+   ========================================================= */
+
+:root {
+  /* Marque */
+  --red: #c8281e; /* boutons, liens importants (Figma : primary) */
+  --red-hover: #a9201a;
+  --red-deep: #9e1d15; /* primary-dark */
+  --red-deeper: #861610;
+  --nav-active: #9e1d15; /* lien actif + pastille du thème */
+  --gold: #f4b63d; /* accent utilisé avec parcimonie */
+  --navy: #1a2340;
+
+  /* Neutres (clair) */
+  --bg: #faf7f2; /* blanc cassé chaud */
+  --surface: #ffffff;
+  --surface-2: #f3eee6;
+  --text: #1a2340; /* marine très foncé plutôt que noir */
+  --muted: #6a6f82;
+  --border: #e8e1d6;
+  --shadow: 0 4px 16px rgba(26, 35, 64, 0.07);
+  --shadow-hover: 0 10px 26px rgba(26, 35, 64, 0.12);
+
+  /* En-tête */
+  --header-bg: #ffffff;
+  --header-bg-scrolled: rgba(255, 255, 255, 0.86);
+  --header-line: #c8281e; /* fine ligne rouge sous l'en-tête */
+
+  /* Héros de l'accueil */
+  --hero-from: #b3251a;
+  --hero-to: #d43225;
+
+  /* Bouton « dans l'équipe » */
+  --team-bg: #1a2340;
+  --team-ink: #f4b63d;
+
+  /* Stats */
+  --stat-low: #e8502f;
+  --stat-mid: #f2bd2c;
+  --stat-high: #46a24e;
+
+  --focus: #2f6fdb;
+  --radius: 18px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --red: #f0594b;
+  --red-hover: #f47368;
+  --red-deep: #c8281e;
+  --nav-active: #c8281e;
+  --bg: #0e1424; /* marine profond, pas de noir pur */
+  --surface: #162036;
+  --surface-2: #1e2a45;
+  --text: #eef1f8;
+  --muted: #9aa4bd;
+  --border: #2a3858;
+  --ball-line: #eef1f8;
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.45);
+
+  --header-bg: #131b31;
+  --header-bg-scrolled: rgba(19, 27, 49, 0.86);
+  --header-line: #c8281e;
+
+  --hero-from: #7d1b14;
+  --hero-to: #a9291d;
+
+  --team-bg: #f4b63d;
+  --team-ink: #1a2340;
+
+  --focus: #8fb4ff;
+  color-scheme: dark;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background 0.2s, color 0.2s;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--red);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3.5rem;
+}
+
+/* ===== En-tête (maquette Figma : blanc en clair, ligne rouge fine) ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--header-bg);
+  color: var(--text);
+  border-bottom: 2px solid var(--header-line);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+/* Après un peu de défilement : fond translucide + flou + ombre douce */
+.header.scrolled {
+  background: var(--header-bg-scrolled);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 6px 24px rgba(26, 35, 64, 0.1);
+}
+
+.header-inner {
+  position: relative;
+  max-width: 1200px;
+  height: 76px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.logo .pokeball {
+  transition: transform 0.35s var(--ease);
+}
+
+.logo:hover .pokeball {
+  transform: rotate(-18deg);
+}
+
+/* Navigation : pastille contenant les liens, lien actif en pilule rouge */
+.nav {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  margin: 0 auto;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.nav a.active {
+  background: var(--nav-active);
+  color: #fff;
+  font-weight: 600;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Compteur d'équipe : pastille avec Pokéball. Passe à l'or quand l'équipe est complète */
+.team-counter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 36px;
+  padding: 0 0.9rem 0 0.6rem;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.team-counter:hover {
+  border-color: var(--red);
+}
+
+.team-counter.full {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+/* Bouton thème : interrupteur soleil / lune, pastille rouge sur le mode actif */
+.theme-switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 4px;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.theme-switch .knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 36px;
+  height: 32px;
+  background: var(--nav-active);
+  border-radius: 999px;
+  transition: transform 0.25s var(--ease);
+}
+
+.theme-switch[aria-checked='true'] .knob {
+  transform: translateX(38px);
+}
+
+.theme-switch .side {
+  position: relative;
+  width: 36px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  transition: color 0.2s;
+}
+
+.theme-switch .side.on {
+  color: #fff;
+}
+
+/* Boutons ronds (thème et burger sur mobile) */
+.icon-button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface-2);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.icon-button:hover {
+  background: var(--border);
+}
+
+.theme-icon,
+.burger {
+  display: none;
+}
+
+/* ===== Menu mobile (panneau + fond assombri) ===== */
+.menu-overlay {
+  display: none;
+}
+
+
+/* ===== Boutons ===== */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--red);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--red-hover);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-danger {
+  background: transparent;
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.team-button {
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--red);
+  color: #fff;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.team-button:hover:not(:disabled) {
+  transform: scale(1.04);
+  background: var(--red-hover);
+}
+
+/* Dans l'équipe : marine avec coche dorée (or en sombre) */
+.team-button.in-team {
+  background: var(--team-bg);
+  color: var(--team-ink);
+}
+
+.team-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.team-button.compact {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* ===== Titres de page ===== */
+.page-head {
+  margin-bottom: 1.75rem;
+}
+
+.page-head h1 {
+  font-size: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+.page-head p,
+.empty,
+.results-count {
+  color: var(--muted);
+}
+
+.page-head.with-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 3.25rem 0 1.25rem;
+}
+
+.section-head a {
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  padding: 3rem 0;
+}
+
+.center p {
+  color: var(--muted);
+}
+
+/* ===== Grille et cartes ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 1.25rem;
+}
+
+.pokemon-card {
+  --type-color: #9a9da6; /* gris en attendant le type */
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pokemon-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .pokemon-card:hover .card-image img {
+    transform: scale(1.06);
+  }
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-number {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.card-link {
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+
+/* Fond de l'image : neutre chaud, très légèrement teinté par le type */
+.card-image {
+  background: color-mix(in srgb, var(--type-color) 14%, var(--surface-2));
+  border-radius: 14px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.6rem;
+}
+
+.card-image img {
+  width: 80%;
+  transition: transform 0.2s;
+}
+
+.card-link h3 {
+  font-size: 1.1rem;
+}
+
+.card-types {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 26px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.type-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.type-badge.linked {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.type-badge.linked:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(26, 35, 64, 0.2);
+}
+
+/* ===== Accueil ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  /* Dégradé discret : deux rouges proches */
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  color: #fff;
+  border-radius: 28px;
+  padding: 3rem;
+  box-shadow: var(--shadow);
+}
+
+/* Grand motif de Pokéball en filigrane */
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -120px;
+  top: -120px;
+  width: 460px;
+  height: 460px;
+  border-radius: 50%;
+  border: 36px solid rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.hero > * {
+  position: relative;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hero .eyebrow {
+  color: var(--gold);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.5rem 0 1rem;
+}
+
+.hero-text > p:not(.eyebrow) {
+  opacity: 0.92;
+  max-width: 480px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+.hero .btn-primary {
+  background: #fff;
+  color: var(--red-deep);
+}
+
+.hero .btn-primary:hover {
+  background: #f6efe6;
+}
+
+.hero .btn-secondary {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.daily-card {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.daily-card .eyebrow {
+  color: var(--red);
+}
+
+.daily-link {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.daily-link img {
+  width: 200px;
+  margin: 0.5rem auto;
+}
+
+.type-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.type-index .type-badge {
+  font-size: 0.9rem;
+  padding: 0.4rem 1.1rem;
+}
+
+/* ===== Fiche ===== */
+.detail-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.detail-nav a {
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* Fond teinté par le type : aplat doux + grand cercle derrière le Pokémon */
+.detail-visual {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--type-color) 24%, var(--surface-2));
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+
+.detail-visual::before {
+  content: '';
+  position: absolute;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--type-color) 55%, var(--surface));
+}
+
+.detail-visual img {
+  position: relative;
+  width: 82%;
+  filter: drop-shadow(0 12px 16px rgba(26, 35, 64, 0.25));
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.detail-info h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.detail-info .card-types {
+  justify-content: flex-start;
+}
+
+.detail-info .type-badge {
+  font-size: 0.9rem;
+  padding: 0.3rem 1rem;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0.5rem 0;
+}
+
+.facts div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+}
+
+.facts dt {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.stats {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.75rem;
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stats h2 {
+  margin-bottom: 0.5rem;
+}
+
+.stat-bar {
+  display: grid;
+  grid-template-columns: 100px 40px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.stat-value {
+  font-weight: 700;
+  text-align: right;
+}
+
+.stat-track {
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stat-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.stat-fill.low {
+  background: var(--stat-low);
+}
+
+.stat-fill.mid {
+  background: var(--stat-mid);
+}
+
+.stat-fill.high {
+  background: var(--stat-high);
+}
+
+.stats-total {
+  text-align: right;
+  color: var(--muted);
+}
+
+/* ===== Recherche ===== */
+.search-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.search-bar {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 0 1.1rem;
+}
+
+.search-bar:focus-within {
+  border-color: var(--red);
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  padding: 0.75rem 0;
+}
+
+.search-form select {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+}
+
+.results-count {
+  margin-bottom: 1rem;
+}
+
+/* ===== Équipe ===== */
+.empty-slot {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.empty-slot:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ===== 404 ===== */
+.big-404 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 7rem;
+  font-weight: 700;
+  color: var(--red) !important;
+  line-height: 1;
+}
+
+/* ===== Pagination ===== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.pagination button {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ===== Chargement, erreur, notification ===== */
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 0;
+  color: var(--muted);
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-message {
+  background: color-mix(in srgb, var(--red) 10%, var(--surface));
+  border-left: 5px solid var(--red);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  text-align: left;
+}
+
+.error-message p {
+  color: var(--text) !important;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 2rem);
+  background: var(--navy);
+  color: #fff;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  font-weight: 500;
+  z-index: 30;
+  animation: toast-in 0.25s ease-out;
+  border-left: 6px solid #46a24e;
+}
+
+.toast.error {
+  border-left-color: var(--red);
+}
+
+.toast.info {
+  border-left-color: var(--gold);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px);
+  }
+}
+
+/* ===== Pied de page ===== */
+.footer {
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .hero,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 2rem;
+  }
+
+  .detail-visual {
+    max-width: 420px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* Mobile / tablette : en-tête simplifié (logo, thème, burger) + menu en panneau */
+  .header-inner {
+    gap: 1rem;
+    height: 64px;
+  }
+
+  .nav,
+  .team-counter,
+  .theme-switch {
+    display: none;
+  }
+
+  .theme-icon,
+  .burger {
+    display: grid;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    gap: 0.6rem;
+  }
+
+  .menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+  }
+
+  .menu-scrim {
+    position: absolute;
+    inset: 0;
+    border: none;
+    padding: 0;
+    background: rgba(14, 20, 36, 0.45);
+    animation: fade-in 0.2s;
+  }
+
+  .menu-panel {
+    position: relative;
+    padding: 0.75rem 1.25rem 1.25rem;
+    background: var(--header-bg);
+    border-bottom: 2px solid var(--header-line);
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 16px 32px rgba(14, 20, 36, 0.25);
+    animation: menu-in 0.22s var(--ease);
+  }
+
+  .menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 44px;
+    margin-bottom: 0.5rem;
+  }
+
+  .menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .menu-links a {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.8rem 1rem;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--surface-2);
+    border-radius: 16px;
+  }
+
+  .menu-links a span {
+    flex: 1;
+  }
+
+  .menu-links a .count {
+    flex: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .menu-links a.active {
+    background: var(--nav-active);
+    color: #fff;
+  }
+
+  .menu-links a.active .count {
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@media (max-width: 760px) {
+  .main {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .header-inner {
+    padding: 0 1rem;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+  }
+
+  .pokemon-card {
+    padding: 0.75rem;
+  }
+
+  .card-link h3 {
+    font-size: 0.95rem;
+  }
+
+  .type-badge {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.6rem;
+  }
+
+  .hero {
+    padding: 1.5rem;
+    border-radius: 22px;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .facts div:last-child {
+    grid-column: span 2;
+  }
+
+  .stat-bar {
+    grid-template-columns: 80px 34px 1fr;
+  }
+
+  .detail-nav a {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .pagination-info {
+    order: -1;
+    width: 100%;
+    text-align: center;
+  }
+
+  .pagination button {
+    flex: 1;
+    padding: 0.55rem 0.5rem;
+  }
+
+  .page-head h1 {
+    font-size: 1.6rem;
+  }
+
+  .big-404 {
+    font-size: 5rem;
+  }
+
+  .big-404 svg {
+    width: 76px;
+    height: 76px;
+  }
+
+  .search-bar {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+
+  .search-form select,
+  .search-form .btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo {
+    font-size: 1.1rem;
+    gap: 0.45rem;
+  }
+
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
