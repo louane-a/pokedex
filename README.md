@@ -1,6 +1,6 @@
 # 🔴 Pokédex
 
-Application web React pour explorer le Pokédex, rechercher un Pokémon, consulter sa fiche détaillée (stats, types, évolutions) et constituer une équipe de 6 favoris.
+Application web React pour explorer le Pokédex, rechercher un Pokémon, consulter sa fiche détaillée (stats, types, description) et constituer une équipe de 6 favoris.
 
 Projet final **Développement web ReactJS** — GENNEXE / ECE, encadré par **M. Taalbi Rabah**. Soutenance le **jeudi 10 décembre 2026**.
 
@@ -10,6 +10,7 @@ Projet final **Développement web ReactJS** — GENNEXE / ECE, encadré par **M.
 
 ## Liens
 
+- **Site en ligne :** [pokedex-ece.netlify.app](https://pokedex-ece.netlify.app)
 - **Dépôt GitHub :** [github.com/louane-a/pokedex](https://github.com/louane-a/pokedex)
 
 ## Membres du groupe
@@ -18,6 +19,7 @@ Projet final **Développement web ReactJS** — GENNEXE / ECE, encadré par **M.
 | --- | --- | --- |
 | Amine TCHICH | [@aminetchich](https://github.com/aminetchich) | Développement |
 | Louane Abittan | [@louane-a](https://github.com/louane-a) | Développement |
+| Oualid Staifa | [@oualidstaifa](https://github.com/oualidstaifa) | Développement |
 
 ## Sujet & API
 
@@ -29,15 +31,15 @@ Projet final **Développement web ReactJS** — GENNEXE / ECE, encadré par **M.
 | --- | --- |
 | `/pokemon?limit=&offset=` | Liste paginée des Pokémon |
 | `/pokemon/{id\|name}` | Fiche d’un Pokémon (stats, types, sprites) |
-| `/pokemon-species/{id}` | Espèce (textes, lien vers la chaîne d’évolution) |
-| `/evolution-chain/{id}` | Chaîne d’évolutions |
+| `/pokemon-species/{id}` | Espèce (nom et description en français) |
+| `/type` | Liste des types (menu déroulant) |
 | `/type/{name}` | Filtre par type |
 
 ## Fonctionnalités
 
 - Liste des Pokémon, avec pagination
-- Fiche détaillée : stats, types et chaîne d’évolutions
-- Recherche, filtre par type et tri (numéro ou nom)
+- Fiche détaillée : stats, types, taille, poids, talents et description en français
+- Recherche par nom ou numéro, avec filtre par type
 - Équipe favorite (maximum 6 Pokémon), conservée dans `localStorage`
 - Pokémon du jour sur la page d’accueil
 - Mode sombre
@@ -51,7 +53,7 @@ Projet final **Développement web ReactJS** — GENNEXE / ECE, encadré par **M.
 | Exigence du brief | Implémentation |
 | --- | --- |
 | Au moins 4 pages, React Router, layout commun avec menu `NavLink`, page 404 | Routes ci-dessous, `Layout` partagé, fallback `*` |
-| Page de détail d’un élément | `/pokemon/:id` (stats, types, évolutions) |
+| Page de détail d’un élément | `/pokemon/:id` (stats, types, description) |
 | Appel API via un hook personnalisé, états de chargement et d’erreur | `useFetch` (`src/hooks/useFetch.js`) |
 | Formulaire contrôlé | Barre de recherche et filtre par type |
 | État partagé entre plusieurs pages | Équipe favorite via Context (`TeamContext`) + `localStorage` |
@@ -79,7 +81,7 @@ src/
 ├── context/
 │   └── TeamContext.jsx  # Équipe favorite + persistance localStorage
 ├── layouts/
-│   └── Layout.jsx       # En-tête, navigation NavLink, pied de page
+│   └── Layout.jsx       # En-tête, navigation NavLink, menu mobile
 ├── utils/               # pokemon.js (URL, formatage) et types.js (noms FR, couleurs)
 ├── App.jsx              # Déclaration des routes
 └── main.jsx             # Point d’entrée
@@ -90,7 +92,7 @@ src/
 Prérequis : [Node.js](https://nodejs.org/) (LTS) et npm.
 
 ```bash
-git clone https://github.com/<compte>/pokedex.git
+git clone https://github.com/louane-a/pokedex.git
 cd pokedex
 npm install
 npm run dev
@@ -103,6 +105,13 @@ Pour générer la version de production :
 ```bash
 npm run build
 ```
+
+## Déploiement
+
+Le site est déployé sur **Netlify** : [pokedex-ece.netlify.app](https://pokedex-ece.netlify.app)
+
+- Commande de build : `npm run build`, dossier publié : `dist` (configuré dans `netlify.toml`).
+- Comme c’est une application monopage (SPA) avec React Router, toutes les URL sont redirigées vers `index.html` (fichier `public/_redirects` et règle dans `netlify.toml`). Sans ça, ouvrir directement `/pokemon/25` donnerait une erreur 404.
 
 ## Choix de design
 
