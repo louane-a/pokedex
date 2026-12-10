@@ -2,7 +2,6 @@
 
 Application web React pour explorer le Pokédex, rechercher un Pokémon, consulter sa fiche détaillée (stats, types, description) et constituer une équipe de 6 favoris.
 
-Projet final **Développement web ReactJS** — GENNEXE / ECE, encadré par **M. Taalbi Rabah**. Soutenance le **jeudi 10 décembre 2026**.
 
 [![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=000)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=fff)](https://vite.dev/)
