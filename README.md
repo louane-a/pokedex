@@ -112,12 +112,6 @@ Le site est déployé sur **Netlify** : [pokedex-ece.netlify.app](https://pokede
 - Commande de build : `npm run build`, dossier publié : `dist` (configuré dans `netlify.toml`).
 - Comme c’est une application monopage (SPA) avec React Router, toutes les URL sont redirigées vers `index.html` (fichier `public/_redirects` et règle dans `netlify.toml`). Sans ça, ouvrir directement `/pokemon/25` donnerait une erreur 404.
 
-## Choix de design
-
-- **Palette.** Rouge Pokéball profond `#c8281e` (boutons, lien actif) avec un dégradé discret `#b3251a` → `#d43225` sur le héros, marine `#1a2340` pour le texte, or `#f4b63d` en accent rare (équipe complète, coche). Fond blanc cassé chaud `#faf7f2`. Le mode sombre utilise un marine profond `#0e1424` (en-tête `#131b31`) plutôt que du noir. Les valeurs viennent de la maquette Figma. Les 18 types ont chacun leur couleur, qui teinte les cartes et la fiche. Tout est défini en variables CSS.
-- **Typographie.** *Poppins*, lisible et arrondie, en accord avec les cartes aux coins arrondis.
-- **En-tête.** Blanc en mode clair avec une fine ligne rouge. Logo Pokéball + nom, menu `NavLink` dans une pastille avec le lien actif en pilule rouge, compteur d’équipe en pastille avec une Pokéball, interrupteur soleil/lune à pastille rouge. Sur mobile, un burger ouvre un menu en panneau. Il devient translucide avec un flou quand on défile.
-- **Responsive.** Grille fluide (2 colonnes sur mobile), menu burger sous 900 px, vérifié de 320 à 1440 px.
 
 ## Maquettes
 
@@ -125,15 +119,9 @@ Les maquettes UI/UX (desktop, tablette et mobile) sont disponibles sur Figma :
 
 > 🎨 **[Fichier Figma](https://www.figma.com/design/hpXJHk1qbMlFkkFKNSyad1)** — design, mode sombre et prototypes cliquables (voir aussi [`maquettes/`](maquettes/README.md))
 
-## Organisation Git
-
-- Faire un `git pull` avant de commencer à travailler, et un `git push` à la fin de la session.
-- Commits clairs et atomiques (un sujet par commit), rédigés en français ou en anglais, mais de façon cohérente.
-- **Chaque membre du groupe commit depuis son propre compte GitHub.**
-- Les branches (`feat/…`, `fix/…`) sont optionnelles, mais recommandées pour isoler une fonctionnalité avant de fusionner sur `main`.
+`main`.
 
 ## Crédits
 
 - Données et images officielles via [PokéAPI](https://pokeapi.co/).
 - Pokémon et tous les noms associés sont des marques déposées de **Nintendo**, **Game Freak** et **The Pokémon Company**.
-- Projet étudiant à but non commercial, réalisé dans le cadre du cours de Développement web ReactJS (GENNEXE / ECE).
