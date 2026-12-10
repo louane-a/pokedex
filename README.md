@@ -10,8 +10,6 @@ Application web React pour explorer le Pokédex, rechercher un Pokémon, consult
 ## Liens
 
 - **Site en ligne :** [pokedex-ece.netlify.app](https://pokedex-ece.netlify.app)
-- **Dépôt GitHub :** [github.com/louane-a/pokedex](https://github.com/louane-a/pokedex)
-
 ## Membres du groupe
 
 | Nom | GitHub | Rôle |
